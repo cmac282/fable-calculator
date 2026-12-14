@@ -1,8 +1,10 @@
 # Fable Shiitake Infusion Calculator
 
-**Live:** https://jidavis-qld.github.io/fable-calculator/ (this address belongs to the GitHub account that owns the repo, and **changes when the repo is transferred** to the new maintainer unless a custom domain is set: see [`HANDOVER.md`](HANDOVER.md)).
+**Live:** https://cmac282.github.io/fable-calculator/ (this address belongs to the GitHub account that owns the repo, so it changes if the repo moves again unless a custom domain is set: see [`HANDOVER.md`](HANDOVER.md)).
 
 A browser-based tool that recommends a Fable Shiitake Infusion recipe and beef trim for a given customer priority (cost, nutrition, balance, or sustainability). Also includes a Recipe Validator for exploring all recipe/trim combinations in detail.
+
+The results page has three buttons, "Save as PDF", "Try Another Recipe" and "View All Recipes" (opens the Validator), plus a floating "Contact Us" button that opens a HubSpot form. There is no "Email me these results" button (removed in commit 30a3905, 24 Feb 2026). `js/email.js` and the `send-results` function are still in the repo but nothing on the page loads or calls them; they have not been deleted.
 
 ---
 
@@ -40,7 +42,7 @@ A browser-based tool that recommends a Fable Shiitake Infusion recipe and beef t
 │   ├── render.js           # Results rendering (cost, nutrition, sustainability, stat tiles)
 │   ├── nutriscore.js       # UK Traffic Light + AU Health Star + EU Nutri-Score label logic
 │   ├── misc.js             # restart(), savePDF()
-│   ├── email.js            # "Email me these results" modal; calls the send-results edge function
+│   ├── email.js            # UNUSED: old "Email me these results" modal (calls send-results); index.html no longer loads it
 │   └── supabase-config.js  # Shared Supabase URL + anon key (loaded by both pages)
 │
 ├── images/
@@ -48,7 +50,7 @@ A browser-based tool that recommends a Fable Shiitake Infusion recipe and beef t
 │   └── ...                 # logos, the "Infusion Tool Icons" set and other brand images
 │
 └── supabase/
-    ├── functions/send-results/   # Edge Function: HubSpot contact + results email (deployed by hand)
+    ├── functions/send-results/   # UNUSED Edge Function: HubSpot contact + results email (deployed by hand; no page calls it)
     ├── schema_snapshot.sql       # point-in-time schema snapshot (not applied by anything)
     └── migrations/
         ├── 20260220_multi_country.sql   # Initial multi-country schema — renamed tables, country column, UK data
@@ -63,7 +65,7 @@ A browser-based tool that recommends a Fable Shiitake Infusion recipe and beef t
 config → country → supabase-config → data → engine → quiz → render → nutriscore → misc
 ```
 
-`country.js` must be before `data.js` — it declares all shared global data stores that the other modules write to. `supabase-config.js` must be before `data.js` — it declares the `SUPABASE_URL` / `SUPABASE_KEY` credentials that `data.js` (and `email.js`) reference.
+`country.js` must be before `data.js` — it declares all shared global data stores that the other modules write to. `supabase-config.js` must be before `data.js` — it declares the `SUPABASE_URL` / `SUPABASE_KEY` credentials that `data.js` references.
 
 `validator.html` loads `js/supabase-config.js` only (for the shared credentials), then runs its own self-contained inline `<script>` which duplicates the data-loading and rendering logic for the validator UI.
 

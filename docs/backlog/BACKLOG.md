@@ -24,7 +24,7 @@ _(none)_
 ### Medium
 
 - **[M1] A merge to `main` publishes to the public internet past no check at all.** Confirmed
-  from GitHub's API, not inferred: `gh api repos/jidavis-qld/fable-calculator/pages` returns
+  from GitHub's API, not inferred: `gh api repos/cmac282/fable-calculator/pages` returns
   `build_type: "legacy"`, `source: {branch: "main", path: "/"}`, `public: true`. Legacy Pages
   serves the branch directly, so there is no workflow between merge and live. And there is
   nothing to gate with: no tests, no `package.json`, no linter, and
