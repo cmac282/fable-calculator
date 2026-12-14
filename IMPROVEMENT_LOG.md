@@ -34,7 +34,7 @@ done rather than generosity. Evidence for the good half, so a later run does not
 Confirmed deductions:
 
 - **Release safety −0.5.** GitHub Pages serves `main` at `/` with `build_type: legacy`
-  (`gh api repos/jidavis-qld/fable-calculator/pages`), so every merge publishes to the public
+  (`gh api repos/cmac282/fable-calculator/pages`), so every merge publishes to the public
   internet immediately. There are no tests and the only CI is gitleaks, so nothing — not even
   `node --check` — stands between a merged typo and Fable's only publicly reachable app.
   BACKLOG **M1**.
@@ -56,7 +56,7 @@ No backend of its own — plain HTML/CSS/JS with classic `<script>` globals (no 
 `package.json`, no framework), reading Supabase at runtime.
 
 **Deploy: GitHub Pages, not Cloud Run** — the only app in this group that is not in
-`in-demand-87605`. Live at `https://jidavis-qld.github.io/fable-calculator/`, `status: built`,
+`in-demand-87605`. Live at `https://cmac282.github.io/fable-calculator/`, `status: built`,
 `public: true`, `https_enforced: true`, source `main` at path `/`, `build_type: legacy`,
 `custom_404: false`. **This is Fable's only publicly reachable app of the six onboarded
 2026-08-10** — everything else sits behind IAP. Nothing here is IAP-gated, so anyone with the
@@ -99,7 +99,7 @@ produces different answers as that data changes. Re-derive the algorithm from
 - Syntax-check every file (the closest thing to a build): `for f in js/*.js; do node --check "$f" || echo "FAIL $f"; done`
   → all 10 clean (2026-08-10).
 - Publish state, without leaving the terminal:
-  `gh api repos/jidavis-qld/fable-calculator/pages`
+  `gh api repos/cmac282/fable-calculator/pages`
 - Run locally: `python3 -m http.server` from the repo root and open `index.html` — it reads live
   Supabase with the anon key, so the numbers are real.
 - **This app CAN be verified live**, unlike the IAP-gated fleet — the Pages URL needs no login.
@@ -127,7 +127,7 @@ regulations.
 
 **Owed live checks (settle FIRST next run):**
 1. **Does the live site still calculate correctly end to end?** Not attempted this session —
-   outbound HTTP to `jidavis-qld.github.io` was not available. It is the one app here that
+   outbound HTTP to `cmac282.github.io` was not available. It is the one app here that
    needs no login, so this is a genuinely cheap check next time: load the page, complete the
    wizard for each of the four countries, and confirm the label block renders.
 2. **Does the `send-results` Edge Function still work, and what does it retain?** The function
@@ -152,8 +152,8 @@ regulations.
 **Confirmed** from GitHub's own API rather than inferred:
 
 ```
-$ gh api repos/jidavis-qld/fable-calculator/pages
-{"status":"built", "html_url":"https://jidavis-qld.github.io/fable-calculator/",
+$ gh api repos/cmac282/fable-calculator/pages
+{"status":"built", "html_url":"https://cmac282.github.io/fable-calculator/",
  "build_type":"legacy", "source":{"branch":"main","path":"/"}, "public":true,
  "https_enforced":true, "custom_404":false}
 ```
